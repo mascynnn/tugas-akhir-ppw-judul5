@@ -1,0 +1,215 @@
+/* ========== GLOBAL ========== */
+body {
+    margin: 0;
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* LIGHT & DARK MODE VARIABLES */
+:root {
+    --bg: #f6f6f6;
+    --text: #000;
+    --card-bg: #ffffff;
+    --button-bg: #f4f4f4;
+    --button-text: #000;
+    --accent: #ff9c52;
+}
+
+.dark {
+    --bg: #1e1e1e;
+    --text: #ffffff;
+    --card-bg: #2a2a2a;
+    --button-bg: #3b3b3b;
+    --button-text: #fff;
+}
+
+/* HEADER */
+header {
+    background: var(--accent);
+    padding: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* DARK MODE SWITCH */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+.appearance-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    user-select: none;
+}
+
+.switch input { display:none; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    background-color: #ccc;
+    border-radius: 34px;
+    inset: 0;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #333;
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+/* MAIN LAYOUT */
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* MEMORY DISPLAY */
+.memory-display {
+    width: 300px;
+    background: var(--card-bg);
+    border-radius: 5px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* HISTORY */
+.history-box {
+    width: 300px;
+    height: 100px;
+    background: var(--card-bg);
+    text-align: left;
+    padding: 10px;
+    border-radius: 5px;
+    overflow-y: auto;
+    color: var(--text);
+}
+
+.clear-history {
+    width: 324px;
+    height: 40px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    background: #ff6961;
+    color: white;
+    cursor: pointer;
+}
+
+.clear-history:active {
+    transform: scale(0.95);
+}
+
+
+/* CALCULATOR */
+.calculator {
+    width: 300px;
+    background: var(--card-bg);
+    border-radius: 5px;
+    padding: 15px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.25);
+}
+
+.display-wrapper {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+.expression {
+    font-size: 26px;
+    min-height: 32px;
+}
+
+.preview {
+    font-size: 22px;
+    min-height: 26px;
+    color: #666;
+}
+
+.preview.big-result {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* BUTTON GRID */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* BUTTON STYLE */
+button {
+    height: 50px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background: var(--button-bg);
+    color: var(--button-text);
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+/* BUTTON ANIMATION */
+button:active {
+    transform: scale(0.93);
+}
+
+.equal {
+    background: var(--accent);
+    color: white;
+    font-weight: bold;
+}
+
+/* MEMORY HIGHLIGHT */
+.memory-display.flash {
+    background: var(--accent);
+    color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .calculator, .history-box, .memory-display {
+        width: 90%;
+    }
+}

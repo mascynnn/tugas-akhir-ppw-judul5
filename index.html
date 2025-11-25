@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Web</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+    <div>CALCULATOR WEB</div>
+
+    <!-- DARK MODE TOGGLE -->
+<div class="appearance-toggle">
+    <span class="toggle-text">Switch Mode</span>
+
+    <label class="switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider round"></span>
+    </label>
+</div>
+</header>
+
+<div class="container">
+    <div class="wrapper">
+
+        <!-- MEMORY DISPLAY -->
+        <div id="memoryDisplay" class="memory-display">M = 0</div>
+
+        <!-- HISTORY -->
+        <div id="historyBox" class="history-box">History</div>
+        <button id="clearHistoryBtn" class="clear-history">Clear History</button>
+
+
+        <!-- DISPLAY -->
+        <div class="calculator">
+            <div class="display-wrapper">
+                <div id="expression" class="expression">0</div>
+                <div id="preview" class="preview">= 0</div>
+            </div>
+
+            <!-- BUTTON GRID -->
+            <div class="buttons">
+
+                <button data-mem="M+">M+</button>
+                <button data-mem="M-">M-</button>
+                <button data-mem="MR">MR</button>
+                <button data-mem="MC">MC</button>
+
+                <button data-action="clear">C</button>
+                <button data-action="clear-entry">CE</button>
+                <button data-op="%">%</button>
+                <button data-op="/">÷</button>
+
+                <button data-num="7">7</button>
+                <button data-num="8">8</button>
+                <button data-num="9">9</button>
+                <button data-op="*">×</button>
+
+                <button data-num="4">4</button>
+                <button data-num="5">5</button>
+                <button data-num="6">6</button>
+                <button data-op="-">-</button>
+
+                <button data-num="1">1</button>
+                <button data-num="2">2</button>
+                <button data-num="3">3</button>
+                <button data-op="+">+</button>
+
+                <button data-action="plusminus">±</button>
+                <button data-num="0">0</button>
+                <button data-decimal=".">.</button>
+                <button data-action="equal" class="equal">=</button>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
